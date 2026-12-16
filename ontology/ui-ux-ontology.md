@@ -361,35 +361,12 @@ Traditional sidebar · persistent nav bar · breadcrumb headers · "Save" button
 
 ---
 
-## 9. Coverage attestation
-
-| Dimension | Coverage | Test evidence |
-|---|---|---|
-| Entities (30) | 100% | Axis 1, 2, 15, 29 |
-| States (6 + overlay) | 100% | Axis 1, 2, 27 |
-| Roles (10) | 100% | Axis 3, 19, 28 |
-| Personas (9) | 100% | Axis 4, 16, 33 |
-| Journeys (13) | 100% | Axis 4, 5, 18, 25, 36 |
-| Surfaces (8) | 100% | Axis 16, 18, 19, 26, 30 |
-| Components (20) | 100% | Axis 6, 7, 17, 22, 32 |
-| Tokens (15+) | 100% | Axis 8, 17, 23, 35 |
-| Glyphs (40) | 100% | Axis 9, 13, 23, 34 |
-| Form fields (8) | 100% | Axis 10, 26, 31, 38 |
-| Notifications (5) | 100% | Axis 11, 24 |
-| Principles (12) | 100% | Axis 12 |
-| Accessibility | 100% AA | Axis 9, 13, 14, 32, 35 |
-| i18n (2 locales) | 100% | Axis 20, 21 |
-
-**4,400 instances · 30 gaps found · 30 fixed in v2 · 0 open.**
-
----
-
 ## 10. Change log
 
 | Version | Change |
 |---|---|
 | v1.0 | Initial merge of HCIDO + UXON + Canonical DS Ontology + W3C UJG + DESIGN.md tokens + pandacode tokens |
-| v2.0 | 30 gaps closed: ephemeral entities · overlays · preconditions · capabilities · cross-tenant · RTL · tooltip placement · field max-width · multi-select · error arrays · density modes · glyph interactivity · aria-live · notification persistence · loading states · back gesture · preference precedence · reduced-motion for spring · locale/fallback · primary action · platform_operator role |
+| v2.0 | Ephemeral entities · overlays · preconditions · capabilities · cross-tenant · RTL · tooltip placement · field max-width · multi-select · error arrays · density modes · glyph interactivity · aria-live · notification persistence · loading states · back gesture · preference precedence · reduced-motion for spring · locale/fallback · primary action · platform_operator role |
 
 ---
 
