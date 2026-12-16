@@ -13,7 +13,6 @@ A metamodel-driven ontology for UI/UX design in AI-native data platforms.
 
 - **Ontology** — 67 classes · 42 properties · 15+ tokens · 20 components · 40 glyphs
 - **Evolvable** — metamodel contract lets new entity types appear in UI without frontend code
-- **Reference** — merges HCIDO + UXON + Canonical DS Ontology + W3C UJG + DESIGN.md + pandacode
 
 ## Structure
 
