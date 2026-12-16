@@ -1,17 +1,26 @@
 cff-version: 1.2.0
 message: "If you use this ontology, please cite it as below."
-title: "UI/UX Ontology"
-abstract: "A metamodel-driven ontology for UI/UX design, covering entities, states, transitions, roles, journeys, components, tokens, principles, and metrics for AI-native data product platforms."
+title: "Metamodel-Driven UI/UX Ontology"
+abstract: >-
+  A metamodel-driven ontology for UI/UX design, covering entities, states,
+  transitions, roles, journeys, components, tokens, principles, and metrics
+  for AI-native data platforms.
 type: software
 version: 2.0.0
-date-released: 2026-12-16
+date-released: "2026-12-16"
 license: CC-BY-4.0
 authors:
-  - name: "KingLeoJr"
+  - name: "Leo"
     affiliation: "Independent"
 keywords:
   - ui-ux-ontology
   - design-system
   - metamodel
   - ai-native
-  - data-product-platform
+  - human-computer-interaction
+  - user-journey
+  - design-tokens
+identifiers:
+  - type: url
+    value: "https://github.com/KingLeoJr/ontology"
+    description: "Repository"

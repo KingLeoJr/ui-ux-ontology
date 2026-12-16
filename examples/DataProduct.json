@@ -3,7 +3,7 @@
   "glyph": "package",
   "color": "blue",
   "displayName": "Data Product",
-  "schema": { "$ref": "https://metamodel/v12/data-product" },
+  "schema": { "$ref": "https://uiux-ontology.org/metamodel/v12/data-product" },
   "states": ["staging","declared","active","deprecated","retired"],
   "transitions": [
     { "from": ["staging"], "to": "declared", "action": "promote",

@@ -1,0 +1,27 @@
+{
+  "id": "SourceAsset",
+  "glyph": "database",
+  "color": "green",
+  "displayName": "Source Asset",
+  "schema": { "$ref": "https://uiux-ontology.org/metamodel/v12/source-asset" },
+  "states": ["discovered","profiled","connected","deprecated","retired"],
+  "transitions": [
+    { "from": ["discovered"], "to": "profiled", "action": "profile",
+      "requires": "owner", "glyph": "activity", "precondition": "none" },
+    { "from": ["profiled"], "to": "connected", "action": "connect",
+      "requires": "owner", "glyph": "plug", "precondition": "checkpoint" },
+    { "from": ["connected"], "to": "deprecated", "action": "deprecate",
+      "requires": "steward", "glyph": "arrow-down-circle", "precondition": "none" },
+    { "from": ["deprecated"], "to": "retired", "action": "retire",
+      "requires": "steward", "glyph": "archive", "precondition": "checkpoint" }
+  ],
+  "views": [
+    { "id": "overview", "render": "detail", "fields": ["name","type","owner","location"] },
+    { "id": "schema", "render": "table", "fields": ["fields"] },
+    { "id": "lineage", "render": "graph", "relation": "derivedFrom" }
+  ],
+  "actions": [
+    { "id": "profile", "glyph": "activity", "requires": "owner" },
+    { "id": "share", "glyph": "share", "requires": "owner", "form": "ShareForm" }
+  ]
+}

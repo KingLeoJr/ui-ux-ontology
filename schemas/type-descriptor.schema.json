@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://metamodel/schemas/type-descriptor.schema.json",
+  "$id": "https://uiux-ontology.org/schemas/type-descriptor.schema.json",
   "title": "TypeDescriptor",
   "type": "object",
   "required": ["id", "glyph", "displayName", "schema", "states", "transitions", "views", "actions"],
@@ -9,8 +9,9 @@
     "glyph": { "type": "string" },
     "color": { "type": "string", "enum": ["blue","violet","green","amber","red","slate"] },
     "displayName": { "type": "string" },
+    "isEphemeral": { "type": "boolean", "default": false },
     "schema": { "type": "object" },
-    "states": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+    "states": { "type": "array", "items": { "type": "string" } },
     "transitions": {
       "type": "array",
       "items": {
@@ -52,5 +53,24 @@
         }
       }
     }
-  }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "isEphemeral": { "const": true } }, "required": ["isEphemeral"] },
+      "then": {
+        "properties": {
+          "states": { "maxItems": 0 },
+          "transitions": { "maxItems": 0 }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "isEphemeral": { "const": false } }, "required": ["isEphemeral"] },
+      "then": {
+        "properties": {
+          "states": { "minItems": 1 }
+        }
+      }
+    }
+  ]
 }

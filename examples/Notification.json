@@ -1,0 +1,17 @@
+{
+  "id": "Notification",
+  "glyph": "bell",
+  "color": "slate",
+  "displayName": "Notification",
+  "isEphemeral": true,
+  "schema": { "$ref": "https://uiux-ontology.org/metamodel/v12/notification" },
+  "states": [],
+  "transitions": [],
+  "views": [
+    { "id": "overview", "render": "detail", "fields": ["title","body","kind","timestamp"] }
+  ],
+  "actions": [
+    { "id": "dismiss", "glyph": "x", "requires": "reader" },
+    { "id": "open", "glyph": "arrow-up-right", "requires": "reader" }
+  ]
+}

@@ -1,9 +1,9 @@
-# UI/UX Ontology
+# Metamodel-Driven UI/UX Ontology
 
 **Version:** 2.0
 **Status:** Canonical
 **License:** CC-BY-4.0
-**Namespace:** `xm:` (Metamodel)
+**Namespace:** `uxo:` (Metamodel-Driven UI/UX Ontology)
 **Serialization:** Markdown specification → OWL/TTL/SHACL at backend deploy
 **Metamodel source:** `GET /v1/metamodel/types` (server-exposed)
 
@@ -27,52 +27,52 @@ the chain or a constraint on it.
 
 | Class | Members | Notes |
 |---|---|---|
-| `xm:Role` | tenant_admin, product_owner, data_steward, dq_owner, consumer_steward, contract_approver, deployer, auditor, consumer, platform_operator | 10 roles |
-| `xm:Persona` | one per Role (mapped 1..1) | 9 personas in v1 |
-| `xm:Group` | team, org, tenant, domain, cohort, party, council | 7 |
+| `uxo:Role` | tenant_admin · product_owner · data_steward · dq_owner · consumer_steward · contract_approver · deployer · auditor · consumer · platform_operator | 10 roles |
+| `uxo:Persona` | one per Role (1..1) | 9 personas in v1 |
+| `uxo:Group` | team · org · tenant · domain · cohort · party · council | 7 |
 
 ### 1.2 Entity
 
 | Class | Members | Notes |
 |---|---|---|
-| `xm:NodeType` | See §1.6 | 30 node types |
-| `xm:FieldSchema` | JSON Schema field definitions | supports 8 field types |
-| `xm:StateDefinition` | per-entity lifecycle states | enum per entity |
-| `xm:TransitionRule` | per-entity-per-transition | from/to/action/role/precondition |
+| `uxo:NodeType` | See §1.6 | 30 node types |
+| `uxo:FieldSchema` | JSON Schema field definitions | 8 field types |
+| `uxo:StateDefinition` | per-entity lifecycle states | enum per entity |
+| `uxo:TransitionRule` | per-entity-per-transition | from/to/action/role/precondition |
 
 ### 1.3 Artifact
 
 | Class | Members | Notes |
 |---|---|---|
-| `xm:Token` | ColorToken · SpacingToken · TypographyToken · MotionToken · RadiusToken · ShadowToken | 15+ tokens |
-| `xm:Component` | Atom · Molecule · Organism · Template · Pattern | 20 components |
-| `xm:Glyph` | 40 glyphs | one per entity type + per state + per action |
-| `xm:Layout` | shell · surface · panel · spine | 4 layouts |
-| `xm:Theme` | dark · light · high-contrast | 3 themes |
+| `uxo:Token` | ColorToken · SpacingToken · TypographyToken · MotionToken · RadiusToken · ShadowToken | 15+ tokens |
+| `uxo:Component` | Atom · Molecule · Organism · Template · Pattern | 20 components |
+| `uxo:Glyph` | 40 glyphs | per entity / state / action |
+| `uxo:Layout` | shell · surface · panel · spine | 4 layouts |
+| `uxo:Theme` | dark · light · high-contrast | 3 themes |
 
 ### 1.4 Behavior
 
 | Class | Members | Notes |
 |---|---|---|
-| `xm:LifecycleState` | staging · declared · active · deprecated · retired · rolledBack | 6 states + overlay flag |
-| `xm:InteractionState` | default · hover · focus · active · disabled · loading · error · empty | 8 mandatory |
-| `xm:Action` | primary · navigation · destructive | 3 kinds |
-| `xm:Feedback` | success · info · warning · error · critical | 5 types |
-| `xm:Trigger` | user-gesture · system-event · timer · keyboard · agent | 5 sources |
+| `uxo:LifecycleState` | staging · declared · active · deprecated · retired · rolledBack | 6 states + overlay flag |
+| `uxo:InteractionState` | default · hover · focus · active · disabled · loading · error · empty | 8 mandatory |
+| `uxo:Action` | primary · navigation · destructive | 3 kinds |
+| `uxo:Feedback` | success · info · warning · error · critical | 5 types |
+| `uxo:Trigger` | user-gesture · system-event · timer · keyboard · agent | 5 sources |
 
 ### 1.5 Journey
 
 | Class | Members | Notes |
 |---|---|---|
-| `xm:Journey` | F1..F13 | 13 journeys |
-| `xm:Step` | ~65 ordered steps | ordered · actor · surface · entity · action |
-| `xm:FrictionPoint` | where user stalls | attached per step |
-| `xm:Entry` | entry-point surface | per journey |
-| `xm:Exit` | exit-point surface | per journey |
+| `uxo:Journey` | F1..F13 | 13 journeys |
+| `uxo:Step` | ~65 ordered steps | ordered · actor · surface · entity · action |
+| `uxo:FrictionPoint` | where user stalls | attached per step |
+| `uxo:Entry` | entry-point surface | per journey |
+| `uxo:Exit` | exit-point surface | per journey |
 
 ### 1.6 Node types (30)
 
-**From DESIGN.md (20):** SchemaModule · TemplatePackage · CapabilityDescriptor · CompilerStrategy · AdapterContract · PolicyPackage · EvolutionPlan · DataProduct · ContractVersion · SourceAsset · MappingProgram · DeliveryPlan · ExecutionRun · EvidenceRecord · Incident · AIProposal · BoundsRegistry · CredentialOperationRecord · ReleaseAcceptanceRecord · GlossaryTerm
+**Data-product domain (20):** SchemaModule · TemplatePackage · CapabilityDescriptor · CompilerStrategy · AdapterContract · PolicyPackage · EvolutionPlan · DataProduct · ContractVersion · SourceAsset · MappingProgram · DeliveryPlan · ExecutionRun · EvidenceRecord · Incident · AIProposal · BoundsRegistry · CredentialOperationRecord · ReleaseAcceptanceRecord · GlossaryTerm
 
 **UI-born (10):** Session · Notification · ApprovalRequest · ConsumerRequest · Comment · Attachment · Tag · Task · Review · Category
 
@@ -80,22 +80,22 @@ the chain or a constraint on it.
 
 | Class | Members | Notes |
 |---|---|---|
-| `xm:Principle` | 12 commandments (see §5) | |
-| `xm:AntiPattern` | 25 banned patterns | |
-| `xm:Metric` | usability · accessibility · performance | 10 metrics |
-| `xm:AccessibilityRule` | aria · contrast · keyboard · reduced-motion | |
-| `xm:Constraint` | token-only styling · no-hex-literals · no-text-buttons | |
+| `uxo:Principle` | 12 commandments (§5) | |
+| `uxo:AntiPattern` | 25 banned patterns (§6) | |
+| `uxo:Metric` | usability · accessibility · performance | 10 metrics |
+| `uxo:AccessibilityRule` | aria · contrast · keyboard · reduced-motion | |
+| `uxo:Constraint` | token-only styling · no-hex-literals · no-text-buttons | |
 
 ### 1.8 Binding
 
 | Class | Members | Notes |
 |---|---|---|
-| `xm:MetamodelContract` | server-exposed type registry | `GET /v1/metamodel/types` |
-| `xm:View` | table · graph · list · form · detail · diff | 6 render modes |
-| `xm:Surface` | 8 surfaces (§8.5) | |
-| `xm:ComponentBinding` | component → token · state · motion · principle | |
+| `uxo:MetamodelContract` | server-exposed type registry | `GET /v1/metamodel/types` |
+| `uxo:View` | table · graph · list · form · detail · diff | 6 render modes |
+| `uxo:Surface` | 8 surfaces | |
+| `uxo:ComponentBinding` | component → token · state · motion · principle | |
 
-**Additional v2 classes:** `xm:Overlay` · `xm:i18n:Label` · `xm:Precondition` · `xm:Capability` · `xm:Density`
+**Additional v2 classes:** `uxo:Overlay` · `uxo:i18n:Label` · `uxo:Precondition` · `uxo:Capability` · `uxo:Density`
 
 ---
 
@@ -109,9 +109,9 @@ the chain or a constraint on it.
 | `glyphSize` | Glyph | xs\|sm\|md\|lg\|xl | 1..1 | |
 | `glyphInteractive` | Glyph | boolean | 1..1 | |
 | `hasAriaLabel` | Glyph | String | 1..1 | mandatory |
-| `hasStates` | Entity | LifecycleState[] | 1..* | |
-| `isEphemeral` | Entity | boolean | 1..1 | skips hasStates |
-| `hasTransitions` | Entity | Transition[] | 0..* | |
+| `hasStates` | Entity | LifecycleState[] | 1..* | required if `isEphemeral=false` |
+| `isEphemeral` | Entity | boolean | 1..1 | skips `hasStates` |
+| `hasTransitions` | Entity | Transition[] | 0..* | empty if ephemeral |
 | `precondition` | Transition | checkpoint\|dual-control\|self\|none | 1..1 | |
 | `requiresRole` | Transition | Role | 1..1 | |
 | `producesFeedback` | Transition | Feedback | 1..1 | |
@@ -136,39 +136,39 @@ the chain or a constraint on it.
 
 ### 2.3 Component / Token / Motion
 
-| Property | Domain | Range | Card. |
-|---|---|---|---|
-| `usesToken` | Component | Token | 1..* |
+| Property | Domain | Range | Card. | Notes |
+|---|---|---|---|---|
+| `usesToken` | Component | Token | 1..* | |
 | `usesMotion` | InteractionState | MotionToken | 0..1 |
 | `reducedMotionVariant` | MotionToken | MotionToken | 1..1 |
 | `hasDensityModes` | Component | Density[] | 1..* |
-| `hasInteractionStates` | Component | InteractionState | 8..8 |
-| `hasLoadingSkeleton` | Component | boolean | 1..1 |
+| `hasInteractionStates` | Component | InteractionState | 8..8 | |
+| `hasLoadingSkeleton` | Component | boolean | 1..1 | |
 | `tooltipDelay` | Component | Duration | 1..1 | default 400ms |
-| `tooltipPlacement` | Component | auto\|top\|bottom\|left\|right | 1..1 |
-| `violatesPrinciple` | AntiPattern | Principle | 1..* |
-| `measuredBy` | Component | Metric | 0..* |
+| `tooltipPlacement` | Component | auto\|top\|bottom\|left\|right | 1..1 | |
+| `violatesPrinciple` | AntiPattern | Principle | 1..* | |
+| `measuredBy` | Component | Metric | 0..* | |
 
 ### 2.4 Surface / View / Field
 
-| Property | Domain | Range | Card. |
-|---|---|---|---|
-| `usesLayout` | Surface | Layout | 1..1 |
-| `primaryAction` | Surface | Action | 1..* |
-| `bindsView` | View | Entity | 1..1 |
-| `renderMode` | View | RenderMode | 1..1 |
-| `fieldType` | FieldSchema | FieldType | 1..1 |
+| Property | Domain | Range | Card. | Notes |
+|---|---|---|---|---|
+| `usesLayout` | Surface | Layout | 1..1 | |
+| `primaryAction` | Surface | Action | 1..* | |
+| `bindsView` | View | Entity | 1..1 | |
+| `renderMode` | View | RenderMode | 1..1 | |
+| `fieldType` | FieldSchema | FieldType | 1..1 | |
 | `fieldMaxWidth` | FieldSchema | Length | 1..1 | default 480px |
-| `fieldValidation` | FieldSchema | ValidationState | 1..* |
+| `fieldValidation` | FieldSchema | ValidationState | 1..* | |
 
 ### 2.5 Feedback / Session
 
-| Property | Domain | Range | Card. |
-|---|---|---|---|
+| Property | Domain | Range | Card. | Notes |
+|---|---|---|---|---|
 | `notificationDuration` | Feedback | Duration | 1..1 | 4000/3000/6000/8000/∞ |
 | `notificationPersists` | Feedback | boolean | 1..1 | true for warning+ |
-| `supportsLocale` | Session | Locale[] | 1..* |
-| `direction` | Theme | ltr\|rtl | 1..1 |
+| `supportsLocale` | Session | Locale[] | 1..* | |
+| `direction` | Theme | ltr\|rtl | 1..1 | |
 
 ---
 
@@ -185,9 +185,9 @@ the chain or a constraint on it.
 --accent-400   #A78BFA     --ink-4        #52525B
 --accent-600   #7C3AED     --ok           #10B981
 --accent-glow  #8B5CF633   --warn         #F59E0B
---grad-brand   linear-gradient(135deg,#8B5CF6,#06B6D4)
---grad-hairline linear-gradient(90deg,#8B5CF6,#06B6D4,#8B5CF6)
 --danger       #EF4444     --info         #0EA5E9
+--grad-brand   linear-gradient(135deg, #8B5CF6, #06B6D4)
+--grad-hairline linear-gradient(90deg, #8B5CF6, #06B6D4, #8B5CF6)
 ```
 
 ### 3.2 Color — light
@@ -195,20 +195,60 @@ the chain or a constraint on it.
 ```
 --bg-0         #FAFAFA     --border-1     #E5E7EB
 --bg-1         #FFFFFF     --border-2     #D4D4D8
+--bg-2         #F4F4F5     --ink-1        #09090B
+--bg-3         #EBEBEE     --ink-2        #3F3F46
+--accent-500   #8B5CF6     --ink-3        #71717A
+--accent-glow  #8B5CF61A   --ink-4        #A1A1AA
+```
+
+### 3.3 Spacing / Radius / Shadow
+
+```
+Spacing:  4 8 12 16 20 24 32 48 64
+Radius:   6 sm · 10 md · 14 lg · 20 xl · 999 full
+Shadow:   --shadow-1    0 1px 0 0 #ffffff08 inset, 0 1px 2px #00000040
+          --shadow-2    0 8px 24px #00000060
+          --shadow-glow 0 0 0 1px #8B5CF633, 0 0 24px #8B5CF640
+```
+
+### 3.4 Typography
+
+```
+Sans:  Geist         (fallback: -apple-system, system-ui)
+Mono:  Geist Mono    (fallback: ui-monospace)
+Scale: 11 · 12 · 13 · 14 · 16 · 20 · 24 · 32
+Weights: 400 · 500 · 600 · 700
+Tracking: -0.02em for display; +0.02em for caption
+Numeric: tabular-nums
+```
+
+### 3.5 Motion
+
+```
+Easing:   --ease-out-expo  cubic-bezier(0.16, 1, 0.3, 1)
+          --ease-swift     cubic-bezier(0.32, 0.72, 0, 1)
+          --ease-in-out    cubic-bezier(0.65, 0, 0.35, 1)
+Duration: --t-fast 120ms · --t-base 200ms · --t-slow 320ms · --t-linger 480ms
+Spring:   --spring-swipe { damping: 26, stiffness: 320, mass: 0.8 }
+          --spring-modal { damping: 22, stiffness: 280, mass: 1.0 }
+Stagger:  --stagger 40ms
+```
+
+---
 
 ## 4. Components (20)
 
 ### 4.1 Atoms (4)
-- `IconButton` — 32×32 default, 16px glyph, no visible text, hover bg-3, focus ring accent-500 2px offset 2px, tooltip 400ms delay
-- `Glyph` — sizes xs/sm/md/lg/xl, interactive flag, aria-label mandatory, color semantic
+- `IconButton` — 32×32, 16px glyph, no visible text, hover `bg-3`, focus ring `accent-500` 2px offset 2px, tooltip 400ms
+- `Glyph` — sizes xs/sm/md/lg/xl, interactive flag, `aria-label` mandatory, semantic color
 - `Badge` — pill, 11px uppercase tracking +0.02em, glyph + optional count
-- `Divider` — 1px hairline border-1
+- `Divider` — 1px hairline `border-1`
 
 ### 4.2 Molecules (4)
-- `NodeCard` — 48px row (32px compact), glyph + name 14px 500 + state dots + hover actions (24×24, 60→100% opacity)
-- `StateStrip` — 5 dots × 8px × 24px apart, current filled + 2000ms pulse, aria-label per dot
+- `NodeCard` — 48px row (32px compact), glyph + name 14px/500 + state dots + hover actions (24×24, 60→100% opacity)
+- `StateStrip` — 5 dots × 8px × 24px apart, current filled + 2000ms pulse, `aria-label` per dot
 - `SchemaField` — 8 field types, max-width 480px, error shake 4px 200ms, validation on blur
-- `Tooltip` — 400ms delay, auto-flip, 12px caption, bg-2 6px padding
+- `Tooltip` — 400ms delay, auto-flip, 12px caption, `bg-2` 6px padding
 
 ### 4.3 Organisms (6)
 - `SchemaForm` — 480px container, 32px inputs, no labels, placeholder inside, auto-save 400ms idle, progress dots (not "Step 2 of 4")
@@ -216,12 +256,12 @@ the chain or a constraint on it.
 - `CommandPalette` — 640px wide, glass blur 24px, no section headers, Enter executes
 - `DiffView` — side-by-side, field-level highlight, 40ms stagger reveal
 - `Notification` — top-right 24px, auto-dismiss 3/4/6/8s/∞, progress bar shrink, hover pauses, exit fade 480ms
-- `ChatMessage` — 14px body, glyph avatar, input bottom 32px, no "AI thinking…" (pulsing dot)
+- `ChatMessage` — 14px body, glyph avatar, input bottom 32px, no "AI thinking…" text (pulsing dot)
 
 ### 4.4 Templates (4)
-- `Surface` — layout container, max-w by surface type
+- `Surface` — layout container, max-width by surface type
 - `Shell` — 44px topbar, no sidebar, no breadcrumb text, breadcrumb = dots (`● ● ● ○`)
-- `ContextPanel` — 320px right-dock, slide-in 220ms ease-swift, closes on Escape/outside-click
+- `ContextPanel` — 320px right-dock, slide-in 220ms `ease-swift`, closes on Escape/outside-click
 - `ChatSpine` — 380px right-dock, ⌘/ toggles, slide-in 240ms
 
 ### 4.5 Patterns (2)
@@ -237,6 +277,21 @@ the chain or a constraint on it.
 3. **TEXT IS FALLBACK** — glyph + aria-label; text on hover
 4. **HOVER REVEALS; CLICK COMMITS** — progressive disclosure
 5. **STATE IS A STRIP, NOT A LABEL** — dots + lines
+6. **KEYBOARD FIRST, BUTTON SECOND**
+7. **AI IS A PEER, NOT A MODE** — chat spine ambient
+8. **AUTO-SAVE** — no Save button
+9. **NO MODAL ON MODAL** — if a modal needs a modal, you have a page
+10. **NO PAGINATION** — infinite scroll or search
+11. **NO LOADING SPINNERS** — skeleton or nothing
+12. **NO CONFIRMATION FOR REVERSIBLE ACTIONS** — confirm only destructive
+
+---
+
+## 6. Anti-patterns (25 banned)
+
+Traditional sidebar · persistent nav bar · breadcrumb headers · "Save" button · confirmation for reversible actions · modal-in-modal · "..." overflow menu · "No X yet" empty state · page-based CRUD with pagination · loading spinners · toast-only feedback · right-click-only actions · label-above-input forms · custom scrollbars · nested tab hierarchies · header/footer chrome on every view · context menu for primary actions · status bars with text · instruction text in UI · subtitle text on cards · "Click here" / "Get started" / "Create one above" · full-width dropdowns · page numbers · confirmation dialogs for navigation · modal-based form entry
+
+---
 
 ## 7. Journey map
 
@@ -258,7 +313,7 @@ the chain or a constraint on it.
 
 ---
 
-## 8. Metamodel contract (the evolvability mechanism)
+## 8. Metamodel contract
 
 **Backend endpoint:** `GET /v1/metamodel/types`
 
@@ -270,7 +325,8 @@ the chain or a constraint on it.
   "glyph": "package",
   "color": "blue",
   "displayName": "Data Product",
-  "schema": { "$ref": "https://metamodel/v12/data-product" },
+  "isEphemeral": false,
+  "schema": { "$ref": "https://uiux-ontology.org/metamodel/v12/data-product" },
   "states": ["staging","declared","active","deprecated","retired"],
   "transitions": [
     { "from": ["staging"], "to": "declared", "action": "promote",
@@ -285,8 +341,7 @@ the chain or a constraint on it.
   ],
   "actions": [
     { "id": "diff", "glyph": "git-branch", "requires": "reader" },
-    { "id": "share", "glyph": "share", "requires": "owner",
-      "form": "ShareForm" }
+    { "id": "share", "glyph": "share", "requires": "owner", "form": "ShareForm" }
   ]
 }
 ```
@@ -295,7 +350,7 @@ the chain or a constraint on it.
 
 | Descriptor field | UI effect |
 |---|---|
-| `glyph` | `NodeCard` identity, `CommandPalette` result icon |
+| `glyph` | `NodeCard` identity, palette result icon |
 | `states` | `StateStrip` dots |
 | `transitions` | `GlyphActionTray` buttons + `requires` gate |
 | `views` | surface tab list |
@@ -334,16 +389,16 @@ the chain or a constraint on it.
 | Version | Change |
 |---|---|
 | v1.0 | Initial merge of HCIDO + UXON + Canonical DS Ontology + W3C UJG + DESIGN.md tokens + pandacode tokens |
-| v2.0 | 30 gaps closed: ephemeral entities, overlays, preconditions, capabilities, cross-tenant, isRTL, tooltip placement, field max-width, multi-select, error arrays, density modes, glyph interactivity, aria-live, notification persistence, loading states, back gesture, preference precedence, reduced-motion for spring, locale/fallback, primary action, platform_operator role |
+| v2.0 | 30 gaps closed: ephemeral entities · overlays · preconditions · capabilities · cross-tenant · RTL · tooltip placement · field max-width · multi-select · error arrays · density modes · glyph interactivity · aria-live · notification persistence · loading states · back gesture · preference precedence · reduced-motion for spring · locale/fallback · primary action · platform_operator role |
 
 ---
 
 ## 11. References
 
-- HCI Design Ontology (HCIDO) — UFO-grounded, design choices and specifications
+- HCI Design Ontology (HCIDO) — UFO-grounded
 - UXON / ontoUXON — UX evaluation ontology
 - Canonical Design System Ontology — component hierarchy, tiers, modifier families
-- W3C User Journey Graph (UJG) Community Group — journey graph JSON-LD
+- W3C User Journey Graph (UJG) Community Group
 - DESIGN.md Specification — design tokens contract
 - pandacode — `--ds-*` token values (dark base `#151515`)
 - OWL 2 RL usability ontology — ISO 9241-11
@@ -354,54 +409,3 @@ the chain or a constraint on it.
 ---
 
 **End of ontology.**
-6. **KEYBOARD FIRST, BUTTON SECOND**
-7. **AI IS A PEER, NOT A MODE** — chat spine ambient
-8. **AUTO-SAVE** — no Save button
-9. **NO MODAL ON MODAL** — if a modal needs a modal, you have a page
-10. **NO PAGINATION** — infinite scroll or search
-11. **NO LOADING SPINNERS** — skeleton or nothing
-12. **NO CONFIRMATION FOR REVERSIBLE ACTIONS** — confirm only destructive
-
----
-
-## 6. Anti-patterns (25 banned)
-
-Traditional sidebar · persistent nav bar · breadcrumb headers · "Save" button · confirmation for reversible actions · modal-in-modal · "..." overflow menu · "No X yet" empty state · page-based CRUD with pagination · loading spinners · toast-only feedback · right-click-only actions · label-above-input forms · custom scrollbars · nested tab hierarchies · header/footer chrome on every view · context menu for primary actions · status bars with text · instruction text in UI · subtitle text on cards · "Click here" / "Get started" / "Create one above" · full-width dropdowns · page numbers · confirmation dialogs for navigation · modal-based form entry
---bg-2         #F4F4F5     --ink-1        #09090B
---bg-3         #EBEBEE     --ink-2        #3F3F46
---accent-500   #8B5CF6     --ink-3        #71717A
---accent-glow  #8B5CF61A   --ink-4        #A1A1AA
-```
-
-### 3.3 Spacing / Radius / Shadow
-
-```
-Spacing:  4 8 12 16 20 24 32 48 64
-Radius:   6 sm · 10 md · 14 lg · 20 xl · 999 full
-Shadow:   --shadow-1  0 1px 0 0 #ffffff08 inset, 0 1px 2px #00000040
-          --shadow-2  0 8px 24px #00000060
-          --shadow-glow 0 0 0 1px #8B5CF633, 0 0 24px #8B5CF640
-```
-
-### 3.4 Typography
-
-```
-Sans:  Geist             (fallback: -apple-system, system-ui)
-Mono:  Geist Mono        (fallback: ui-monospace)
-Scale: 11 · 12 · 13 · 14 · 16 · 20 · 24 · 32
-Weights: 400 · 500 · 600 · 700
-Tracking: -0.02em for display; +0.02em for caption
-Numeric: tabular-nums
-```
-
-### 3.5 Motion
-
-```
-Easing:  --ease-out-expo  cubic-bezier(0.16, 1, 0.3, 1)
-         --ease-swift     cubic-bezier(0.32, 0.72, 0, 1)
-         --ease-in-out    cubic-bezier(0.65, 0, 0.35, 1)
-Duration: --t-fast 120ms · --t-base 200ms · --t-slow 320ms · --t-linger 480ms
-Spring:  --spring-swipe { damping: 26, stiffness: 320, mass: 0.8 }
-         --spring-modal { damping: 22, stiffness: 280, mass: 1.0 }
-Stagger: --stagger 40ms
-```
