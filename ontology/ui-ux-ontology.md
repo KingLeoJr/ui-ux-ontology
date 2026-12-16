@@ -72,7 +72,7 @@ the chain or a constraint on it.
 
 ### 1.6 Node types (30)
 
-**Data-product domain (20):** SchemaModule · TemplatePackage · CapabilityDescriptor · CompilerStrategy · AdapterContract · PolicyPackage · EvolutionPlan · DataProduct · ContractVersion · SourceAsset · MappingProgram · DeliveryPlan · ExecutionRun · EvidenceRecord · Incident · AIProposal · BoundsRegistry · CredentialOperationRecord · ReleaseAcceptanceRecord · GlossaryTerm
+**Generic domain (20):** Account · Attachment · ApprovalRequest · Bookmark · Category · Comment · Feedback · Notification · Rating · Review · Tag · Task · Thread · Ticket · UserGroup · UserProfile · Preference · Event · Role · Permission
 
 **UI-born (10):** Session · Notification · ApprovalRequest · ConsumerRequest · Comment · Attachment · Tag · Task · Review · Category
 
@@ -297,19 +297,19 @@ Traditional sidebar · persistent nav bar · breadcrumb headers · "Save" button
 
 | Journey | Entry | Exit | Cross-tenant | Steps |
 |---|---|---|---|---|
-| F1 Source onboard | ⌘K → "connect" | Connection card | no | 6 |
-| F2 Discovery | automatic after F1 | Snapshot card | no | 3 |
-| F3 Profiling | automatic | Readiness glyph | no | 4 |
-| F4 Contract author | ⌘K → "create product" | Signed contract | no | 8 |
-| F5 Mapping | trigger from F4 | Mapping saved | no | 5 |
-| F6 Planning | ⌘K → "deliver X to Y" | Plan card | no | 6 |
-| F7 Compilation | automatic | Manifest ready | no | 4 |
-| F8 Execution | automatic | Transfer card | no | 5 |
-| F9 Quality | automatic | Consumer-ready | no | 3 |
-| F10 Drift | automatic | Remediation proposal | no | 4 |
-| F11 Evolution | ⌘K → "promote v3" | New active | no | 5 |
-| F12 AI proposals | ambient chat | Accept in thread | no | 3 |
-| F13 Consumer | ⌘K → "find product" | Delivery card | **yes** | 7 |
+| F1 Onboarding | ⌘K → "start" | Setup card | no | 6 |
+| F2 Browsing | automatic after F1 | Item card | no | 3 |
+| F3 Filtering | automatic | Refined list | no | 4 |
+| F4 Creating | ⌘K → "create" | Created item | no | 8 |
+| F5 Editing | trigger from F4 | Updated item | no | 5 |
+| F6 Organizing | ⌘K → "categorize" | Organized view | no | 6 |
+| F7 Sharing | automatic | Shared item | no | 4 |
+| F8 Acting | automatic | Action confirmed | no | 5 |
+| F9 Tracking | automatic | Status updated | no | 3 |
+| F10 Follow-up | automatic | Remediation proposal | no | 4 |
+| F11 Archiving | ⌘K → "archive" | Archived item | no | 5 |
+| F12 Community feedback | ambient chat | Vote/comment | no | 3 |
+| F13 Reader | ⌘K → "find" | Delivered content | **yes** | 7 |
 
 ---
 
@@ -321,27 +321,28 @@ Traditional sidebar · persistent nav bar · breadcrumb headers · "Save" button
 
 ```json
 {
-  "id": "DataProduct",
-  "glyph": "package",
-  "color": "blue",
-  "displayName": "Data Product",
+  "id": "UserProfile",
+  "glyph": "user",
+  "color": "slate",
+  "displayName": "User Profile",
   "isEphemeral": false,
-  "schema": { "$ref": "https://uiux-ontology.org/metamodel/v12/data-product" },
-  "states": ["staging","declared","active","deprecated","retired"],
+  "schema": { "$ref": "https://uiux-ontology.org/metamodel/v1/user-profile" },
+  "states": ["draft","active","suspended","archived"],
   "transitions": [
-    { "from": ["staging"], "to": "declared", "action": "promote",
-      "requires": "steward", "glyph": "arrow-up-circle",
-      "precondition": "checkpoint" }
+    { "from": ["draft"], "to": "active", "action": "publish",
+      "requires": "owner", "glyph": "check-circle", "precondition": "none" },
+    { "from": ["active"], "to": "suspended", "action": "suspend",
+      "requires": "admin", "glyph": "minus-circle", "precondition": "dual-control" }
   ],
   "views": [
     { "id": "overview", "render": "detail",
-      "fields": ["name","purpose","owner","classification"] },
-    { "id": "schema", "render": "table", "fields": ["fields"] },
-    { "id": "lineage", "render": "graph", "relation": "derivedFrom" }
+      "fields": ["displayName","email","status","joinedAt"] },
+    { "id": "preferences", "render": "form", "fields": ["locale","timezone","theme"] },
+    { "id": "activity", "render": "list", "fields": ["action","target","timestamp"] }
   ],
   "actions": [
-    { "id": "diff", "glyph": "git-branch", "requires": "reader" },
-    { "id": "share", "glyph": "share", "requires": "owner", "form": "ShareForm" }
+    { "id": "edit", "glyph": "pencil", "requires": "owner", "form": "ProfileForm" },
+    { "id": "viewActivity", "glyph": "clock", "requires": "reader" }
   ]
 }
 ```

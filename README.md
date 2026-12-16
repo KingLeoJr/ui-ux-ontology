@@ -3,7 +3,7 @@
 [![License: CC BY 4.0](https://img.shields.io/badge/License-CC_BY_4.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
 [![validate](https://github.com/KingLeoJr/ontology/actions/workflows/validate.yml/badge.svg)](https://github.com/KingLeoJr/ontology/actions/workflows/validate.yml)
 
-A metamodel-driven ontology for UI/UX design in AI-native data platforms.
+A metamodel-driven ontology for UI/UX design: describe any UI entity as a `TypeDescriptor` (states, transitions, views, actions, fields) and a generic renderer builds the screen from it.
 
 **[Read the ontology →](ontology/ui-ux-ontology.md)**
 

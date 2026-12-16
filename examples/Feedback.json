@@ -1,0 +1,26 @@
+{
+  "id": "Feedback",
+  "glyph": "message-circle",
+  "color": "violet",
+  "displayName": "Feedback",
+  "schema": { "$ref": "https://uiux-ontology.org/metamodel/v1/feedback" },
+  "states": ["submitted","triaged","inProgress","closed"],
+  "transitions": [
+    { "from": ["submitted"], "to": "triaged", "action": "triage",
+      "requires": "moderator", "glyph": "filter", "precondition": "none" },
+    { "from": ["triaged"], "to": "inProgress", "action": "startWork",
+      "requires": "owner", "glyph": "play", "precondition": "self" },
+    { "from": ["inProgress"], "to": "closed", "action": "resolve",
+      "requires": "owner", "glyph": "check-circle", "precondition": "checkpoint" },
+    { "from": ["submitted"], "to": "closed", "action": "withdraw",
+      "requires": "author", "glyph": "x", "precondition": "none" }
+  ],
+  "views": [
+    { "id": "overview", "render": "detail", "fields": ["summary","category","status","author"] },
+    { "id": "comments", "render": "list", "fields": ["author","body","timestamp"] }
+  ],
+  "actions": [
+    { "id": "comment", "glyph": "message-square", "requires": "reader", "form": "CommentForm" },
+    { "id": "vote", "glyph": "thumbs-up", "requires": "reader" }
+  ]
+}

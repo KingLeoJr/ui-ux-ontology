@@ -4,7 +4,7 @@
   "color": "slate",
   "displayName": "Notification",
   "isEphemeral": true,
-  "schema": { "$ref": "https://uiux-ontology.org/metamodel/v12/notification" },
+  "schema": { "$ref": "https://uiux-ontology.org/metamodel/v1/notification" },
   "states": [],
   "transitions": [],
   "views": [
