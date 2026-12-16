@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://metamodel/schemas/type-descriptor.schema.json",
+  "title": "TypeDescriptor",
+  "type": "object",
+  "required": ["id", "glyph", "displayName", "schema", "states", "transitions", "views", "actions"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[A-Z][A-Za-z0-9]*$" },
+    "glyph": { "type": "string" },
+    "color": { "type": "string", "enum": ["blue","violet","green","amber","red","slate"] },
+    "displayName": { "type": "string" },
+    "schema": { "type": "object" },
+    "states": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+    "transitions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["from", "to", "action", "requires", "glyph"],
+        "properties": {
+          "from": { "type": "array", "items": { "type": "string" } },
+          "to": { "type": "string" },
+          "action": { "type": "string" },
+          "requires": { "type": "string" },
+          "glyph": { "type": "string" },
+          "precondition": { "type": "string", "enum": ["checkpoint","dual-control","self","none"], "default": "none" }
+        }
+      }
+    },
+    "views": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "render"],
+        "properties": {
+          "id": { "type": "string" },
+          "render": { "type": "string", "enum": ["table","graph","list","form","detail","diff"] },
+          "fields": { "type": "array", "items": { "type": "string" } },
+          "relation": { "type": "string" }
+        }
+      }
+    },
+    "actions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "glyph", "requires"],
+        "properties": {
+          "id": { "type": "string" },
+          "glyph": { "type": "string" },
+          "requires": { "type": "string" },
+          "form": { "type": "string" }
+        }
+      }
+    }
+  }
+}
